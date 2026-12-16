@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — the ASCII roguelike</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0b1020; color: #dbe7ff;
+    font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+  body { min-height: 100vh; display: flex; flex-direction: column; padding: 8px 14px; gap: 6px; }
+  #header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    border-bottom: 2px solid #2b3f6e; padding-bottom: 6px; }
+  .title { font-size: 25px; font-weight: 800; letter-spacing: 1px; color: #ffd97a; white-space: nowrap; }
+  .title span { font-size: 15px; color: #9db8e8; font-weight: 400; }
+  .sub { font-size: 13.5px; color: #b9cdf2; text-align: right; }
+  .phase-return { color: #ff9d7a; font-weight: 700; }
+  .phase-out { color: #8fe3b0; font-weight: 700; }
+  main { display: flex; gap: 14px; flex: 1; min-height: 0; }
+  #map { margin: 0; font-size: 15.5px; line-height: 1.06; letter-spacing: 1.5px;
+    background: #0e1730; border: 2px solid #2b3f6e; border-radius: 8px; padding: 8px 10px;
+    white-space: pre; align-self: flex-start; }
+  #map.return { background: #160f2e; border-color: #6e2b4f; }
+  #side { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 430px; font-size: 13.5px; }
+  .panel { background: #101a36; border: 1px solid #2b3f6e; border-radius: 8px; padding: 6px 11px; }
+  .panel h2 { margin: 0 0 5px; font-size: 14.5px; letter-spacing: .6px; color: #ffd97a; }
+  .quest .clue { color: #a8e6ff; margin-top: 4px; }
+  .vitals { display: flex; gap: 18px; font-size: 13.5px; white-space: nowrap; }
+  .bar.hp { color: #ff7a7a; } .bar.warmth { color: #ffb35c; } .bar.stamina { color: #8fe3b0; }
+  .encounter { border: 2px solid #c94f4f; background: #241228; }
+  .encounter h2 { color: #ff9d7a; font-size: 17px; }
+  .intent { font-size: 16px; font-weight: 700; color: #ffe08a; }
+  .ground { color: #a8e6ff; margin: 2px 0 6px; }
+  .choice { padding: 2.5px 7px; border-left: 3px solid #ffd97a; margin: 2.5px 0; background: #ffffff10; }
+  .choice span { display: block; color: #b9cdf2; font-size: 13px; }
+  .choice.disabled { opacity: .45; border-left-color: #666; }
+  .cairn { border: 2px solid #57b06e; }
+  .outcome.win { border: 2px solid #ffd97a; } .outcome.over { border: 2px solid #c94f4f; }
+  .overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .region { border: 1px solid #2b3f6e; border-radius: 6px; padding: 4px 8px; font-size: 13px; }
+  .region.here { border-color: #ffd97a; background: #2a2410; }
+  .region-art { color: #9db8e8; white-space: pre; }
+  .region-mark { color: #8fe3b0; font-weight: 700; }
+  .gear { padding: 2.5px 0; } .gear span { display: block; color: #b9cdf2; font-size: 12.5px; }
+  .gear.spent { opacity: .45; } .gear.empty { color: #7d90b8; }
+  .log { color: #c8d8f8; font-size: 13px; } .log div { padding: 1px 0; }
+  #footer { display: flex; justify-content: space-between; gap: 18px; font-size: 12.5px;
+    color: #9db8e8; border-top: 1px solid #2b3f6e; padding-top: 6px; }
+  .credit { color: #ffd97a; text-align: right; }
+  /* map tiles */
+  .rock { color: #3d4f7d; } .trail { color: #8fa8d8; } .snow { color: #e8f2ff; }
+  .ice { color: #6fe3ff; font-weight: 700; } .scree { color: #ffb35c; }
+  .pine { color: #3fae6a; } .chasm { color: #ff5c8a; font-weight: 700; }
+  .water { color: #4fa3ff; font-weight: 700; } .avalanche { color: #ffffff; font-weight: 800; }
+  .home { color: #8fe3b0; font-weight: 800; } .cairn { color: #57ff8a; font-weight: 800; }
+  .clue { color: #ffe08a; font-weight: 800; } .quest { color: #ffd700; font-weight: 800; }
+  .waymark { color: #ffd97a; font-weight: 800; }
+  .player { color: #ffffff; background: #c94f4f; font-weight: 800; border-radius: 2px; }
+  .foe { color: #ff6b6b; font-weight: 800; } .foe.alpha { color: #ff2e88; }
+  .foe-hot { background: #ffd97a; color: #241228; border-radius: 2px; }
+</style>
+</head>
+<body>
+<header id="header"></header>
+<main>
+  <pre id="map" aria-label="ASCII map of the nine-region mountain pass"></pre>
+  <aside id="side"></aside>
+</main>
+<footer id="footer"></footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
